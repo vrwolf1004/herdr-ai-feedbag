@@ -44,9 +44,9 @@ start / refresh / stop action ───────────────┤
 
 자리 배정과 정리는 `herdr-dock-grid` 공용 모듈(`dock_layout.py`)이 합니다. 이 플러그인은 `ensure_dock_pane("herdr-ai-feedbag", cwd)`로 자기 pane을 받고, 끝낼 때 `release_dock_pane`을 부릅니다. 다른 플러그인도 같은 방식을 따르면 됩니다.
 
-> `herdr-dock-grid` 연결은 선택입니다. 설치되어 있지 않아도 이 플러그인의 `src/dock_layout.py` 복사본으로 똑같이 동작합니다(기능은 복사본 기준, 여러 워크스페이스·관리 기능은 설치본에서만).
+> `herdr-dock-grid` 연결은 필수입니다. `herdr plugin link <herdr-dock-grid 경로>`로 링크해야 하며, 링크되어 있지 않으면 안내 메시지와 함께 종료합니다. 이 플러그인에는 `dock_layout.py`, `herdr_api.py` 복사본이 없습니다.
 
-1. 설치된 `herdr-dock-grid`가 있으면 그 원본을, 없으면 이 플러그인의 `src/dock_layout.py` 복사본을 씁니다(`load_dock_layout`).
+1. 링크된 `herdr-dock-grid`의 `src/dock_layout.py`를 씁니다(`_grid_src`로 위치를 찾습니다).
 2. 자기 키(`herdr-ai-feedbag`)의 표시 파일(`<key>.dock`)이 정본입니다. 레지스트리(`herdr-dock-grid.json`)는 그 위의 색인입니다.
 3. 워크스페이스 `herdr-dock`에서 빈 자리를 찾고, 없으면 2x2 격자로 나눕니다. 4개를 넘으면 `herdr-dock2`, `herdr-dock3` ... 순서로 넘어갑니다.
 4. 다른 플러그인이 찜한 pane이나 herdr-sidebar pane은 건드리지 않습니다.
@@ -88,7 +88,7 @@ start / refresh / stop action ───────────────┤
 | 파일 | 역할 |
 | --- | --- |
 | `src/feedbag.py` | 명령(ensure, host, refresh, stop, services, rows)와 host 루프 |
-| `src/herdr_api.py` | herdr CLI, socket(Unix socket / named pipe) |
+| `herdr-dock-grid/src/herdr_api.py` | herdr CLI, socket(Unix socket / named pipe). 링크된 herdr-dock-grid 의 공용 모듈(복사본 없음) |
 | `src/providers.py` | Claude, Copilot, Codex, Gemini 사용량 조회, 로그인 정보 읽기, 켤 서비스 목록 |
 | `src/render.py` | 사이드바 토큰, 애니메이션 막대, 상세 화면 (herdr 호출 없는 순수 함수) |
 | `src/services.py` | 서비스 선택 화면 (overlay pane, `config.json`의 `providers` 저장) |

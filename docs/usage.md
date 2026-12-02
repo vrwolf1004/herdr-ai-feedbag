@@ -13,7 +13,10 @@ herdr plugin install vrwolf1004/herdr-ai-feedbag
 ```sh
 git clone https://github.com/vrwolf1004/herdr-ai-feedbag.git
 herdr plugin link ./herdr-ai-feedbag
+herdr plugin link ./herdr-dock-grid
 ```
+
+The dock code comes from the linked `herdr-dock-grid`, so link it too. Without it the plugin exits with a message asking you to link it.
 
 ### Manage the plugin
 

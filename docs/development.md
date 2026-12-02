@@ -12,7 +12,6 @@ herdr-ai-feedbag/
 ├── docs/                        사용법, 문제 해결, 구조, 개발, 할 일
 ├── src/
 │   ├── feedbag.py               명령(ensure, host, refresh, stop, services, rows)과 host 루프
-│   ├── herdr_api.py             herdr CLI, socket (Unix socket / named pipe)
 │   ├── providers.py             Claude, Copilot, Codex, Gemini 사용량 조회, 로그인 정보 읽기
 │   ├── render.py                사이드바 토큰, 애니메이션 막대, 상세 화면 (순수 함수)
 │   ├── services.py              서비스 선택 화면 (overlay pane, config.json 저장)

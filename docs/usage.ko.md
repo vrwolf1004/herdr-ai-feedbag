@@ -13,7 +13,10 @@ herdr plugin install vrwolf1004/herdr-ai-feedbag
 ```sh
 git clone https://github.com/vrwolf1004/herdr-ai-feedbag.git
 herdr plugin link ./herdr-ai-feedbag
+herdr plugin link ./herdr-dock-grid
 ```
+
+도크 배치 코드는 링크된 `herdr-dock-grid`에서 가져오므로 함께 링크해야 합니다. 링크되어 있지 않으면 링크하라는 안내와 함께 종료합니다.
 
 ### 플러그인 관리
 

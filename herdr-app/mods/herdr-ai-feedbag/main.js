@@ -18,11 +18,13 @@ const ERROR = {
   no_quota_data: "no quota data",
 };
 
-// "resets_at" → short local date/time text; the raw value is shown when it does not parse.
+// "resets_at" → local "yyyy-mm-dd hh:mm"; the raw value is shown when it does not parse.
 function resetText(iso) {
   if (!iso) return "";
   const d = new Date(iso);
-  return isNaN(d) ? iso : "resets " + d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  if (isNaN(d)) return iso;
+  const p = (n) => String(n).padStart(2, "0");
+  return "resets " + d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
 }
 
 export default class FeedbagView extends View {

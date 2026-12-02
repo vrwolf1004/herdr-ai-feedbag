@@ -19,24 +19,33 @@
 import argparse
 import dataclasses
 import os
+import re
+import subprocess
 import sys
 import threading
 import time
 from datetime import datetime
 
+def _grid_src():
+    """링크된 herdr-dock-grid 의 src 폴더. herdr_api 를 import 하기 전이라 herdr plugin list 를 직접 읽는다."""
+    herdr = os.environ.get("HERDR_BIN_PATH") or "herdr"
+    try:
+        listing = subprocess.run([herdr, "plugin", "list"], stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+    except OSError:
+        return None
+    for line in listing.splitlines():
+        match = re.match(r"^- herdr-dock-grid \(.*\) enabled \[local:(.+)\]$", line.strip())
+        if match:
+            return os.path.join(match.group(1), "src")
+    return None
+
+
+grid_src = _grid_src()
+if grid_src is None:
+    sys.exit("herdr-dock-grid 가 링크되어 있지 않습니다. 먼저 herdr plugin link <herdr-dock-grid 경로> 를 실행하세요.")
+sys.path.insert(0, grid_src)
+import dock_layout as dock
 import herdr_api
-
-
-def load_dock_layout():
-    """설치된 herdr-dock-grid 가 있으면 그 원본을, 없으면 이 plugin 의 복사본(src/dock_layout.py)을 쓴다."""
-    grid = herdr_api.installed_plugin_path("herdr-dock-grid")
-    if grid:
-        sys.path.insert(0, os.path.join(grid, "src"))
-    import dock_layout
-    return dock_layout
-
-
-dock = load_dock_layout()
 FEEDBAG_KEY = "herdr-ai-feedbag"
 import i18n
 import providers

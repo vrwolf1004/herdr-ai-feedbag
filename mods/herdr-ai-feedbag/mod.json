@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "herdr-ai-feedbag",
+  "overlay": { "kind": "popup", "width": 560, "height": 420 },
+  "palette": [
+    { "title": "herdr-ai-feedbag: open", "command": "mod.open", "args": { "name": "herdr-ai-feedbag" }, "words": "herdr-ai-feedbag herdr-ai-feedbag" }
+  ]
+}

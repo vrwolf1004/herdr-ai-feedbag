@@ -1,6 +1,7 @@
 # Build panes below the focused pane (the cmd pane this runs in), then pick a mod or a terminal for each pane.
 # Presets: L<n>R<m> = n panes stacked on the left, m panes stacked on the right.
 # Run from the cmd pane of a new tab: start-pane-mod.bat
+# A copy of this script is in herdr-dock-grid/scripts. Keep the two in sync.
 
 $ErrorActionPreference = "Stop"
 
@@ -40,11 +41,13 @@ $cmdPane = (& herdr-app status | ConvertFrom-Json).focused_pane
 Write-Host "  1) L2R2  (left 2, right 2)"
 Write-Host "  2) L3R2  (left 3, right 2)"
 Write-Host "  3) L2R1  (left 2, right 1)"
+Write-Host "  4) L1R1  (left 1, right 1)"
 $layout = (Read-Host "Choose (number)").Trim()
 switch ($layout) {
     "1" { $rowsPerCol = @(2, 2); break }
     "2" { $rowsPerCol = @(3, 2); break }
     "3" { $rowsPerCol = @(2, 1); break }
+    "4" { $rowsPerCol = @(1, 1); break }
     default { throw "unknown layout: $layout" }
 }
 $cols = $rowsPerCol.Count

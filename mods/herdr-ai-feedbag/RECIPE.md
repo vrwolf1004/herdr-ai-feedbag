@@ -6,7 +6,7 @@ Open the palette and run `herdr-ai-feedbag: open` to see how much of each AI cod
 
 ## What you see
 
-A popup, 560 px wide and 420 px high, centered over the window.
+A draggable window, 560 px wide and 420 px high. It opens centered over the herdr window and can be moved by dragging.
 
 - **Header** (top): on the left, the title "AI Usage" in bold; on the right, a "↻ Refresh" button. While the data loads, the button reads "loading…".
 - **Service blocks** (below the header, one per enabled service, stacked top to bottom): a rounded white card, 1px border, with the service name at the top left (`Claude Code`, `GitHub Copilot`, `OpenAI Codex`, `Gemini CLI`) and a small "ok" pill at the top right when the service has no error.
@@ -16,19 +16,19 @@ A popup, 560 px wide and 420 px high, centered over the window.
 
 ## How it behaves
 
-- **Opening**: the popup runs the usage script once and shows a "loading…" state until it returns, then the blocks.
+- **Opening**: the window runs the usage script once and shows a "loading…" state until it returns, then the blocks.
 - **Refresh** (click the "↻ Refresh" button): runs the script again. Nothing runs in the background between openings.
-- **Escape**: closes the popup.
+- **Escape or Ctrl+C**: closes the window.
 - **Other services**: an error in one service does not hide the others. Each block shows its own state.
-- The popup does not stay open by itself; it closes when Escape is pressed or the palette item is run again.
+- The window does not stay open by itself; it closes when Escape or Ctrl+C is pressed or the palette item is run again.
 
 ## Built from
 
-- **mod.json**: `place: "none"`, `overlay: { kind: "popup", width: 560, height: 420 }`, one palette entry: title `herdr-ai-feedbag: open`, command `mod.open`, args `{ "name": "herdr-ai-feedbag" }`, words `herdr-ai-feedbag herdr-ai-feedbag`.
+- **mod.json**: `place: "none"`, `overlay: { kind: "window", width: 560, height: 420 }`, one palette entry: title `herdr-ai-feedbag: open`, command `mod.open`, args `{ "name": "herdr-ai-feedbag" }`, words `herdr-ai-feedbag herdr-ai-feedbag`.
 - **main.js** imports: `View`, `div` from `gpui-kit`; `v_flex`, `h_flex` from `gpui-base`; `exec`, `theme`, `props`, `closeOverlay` from `herdr`.
 - **Data**: run `exec("python", ["-X", "utf8", ROOT + "/src/app_usage.py"], { cwd: ROOT, timeout: 60000 })`. The script prints JSON with one entry per enabled service, each with its usage windows, reset times and an optional error code.
 - **ROOT**: a constant at the top of `main.js`, `const ROOT = "C:/work/app/herdr-ai-feedbag";`. Change it to the folder where you cloned the plugin repo.
-- **Escape**: `on_key_down` with `e.key === "escape"` calls `closeOverlay(props().overlay)`.
+- **Escape and Ctrl+C**: `on_key_down` with `e.keystroke === "escape"` or `e.keystroke === "ctrl-c"` calls `closeOverlay(props().overlay)`. `keystroke` is the chord spelling defined in `gpui-kit.d.ts`.
 - **Art**: no images; all shapes are `div()` with rounded corners and borders from `theme()`.
 
 ## Watch out
@@ -37,13 +37,13 @@ A popup, 560 px wide and 420 px high, centered over the window.
 - **Python on the PATH**: the command is `python`, not `python3`. On systems where only `python3` exists, the script does not start and the popup stays on "loading…" or shows an error.
 - **Login is not done here.** A service you are not logged in to shows `not logged in`. Log in once with that service's own CLI.
 - **Fixed width**: the popup is 560 px wide, and the bars are 220 px. A narrower window cuts the reset text.
-- **Usage numbers are private**: a screenshot of this popup shows account usage. Do not publish one with real numbers.
+- **Usage numbers are private**: a screenshot of this window shows account usage. Do not publish one with real numbers.
 - **Build check**: `herdr-app check <mod folder>` must pass before the mod is used.
 
 ## Done when
 
 - `herdr-app check` on the mod folder passes.
-- With the plugin repo cloned and `ROOT` set, the popup opens and lists each service you are logged in to, with bars and reset times.
+- With the plugin repo cloned and `ROOT` set, the window opens and can be dragged, and lists each service you are logged in to, with bars and reset times.
 - Clicking "↻ Refresh" updates the bars and the button shows "loading…" while it runs.
 - A service you are not logged in to shows `not logged in` and the other services still show their bars.
-- Escape closes the popup.
+- Escape or Ctrl+C closes the window.

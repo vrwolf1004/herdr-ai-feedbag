@@ -86,7 +86,7 @@ export default class FeedbagView extends View {
     return v_flex()
       .id("herdr-ai-feedbag")
       .track_focus(this.handle)
-      .on_key_down((e) => { if (e.key === "escape") return closeOverlay(props().overlay); })
+      .on_key_down((e) => { if (e.keystroke === "escape" || e.keystroke === "ctrl-c") return closeOverlay(props().overlay); })
       .size_full().min_h(0).p(14).gap(12).bg(t.popover).text_size(12)
       .child(h_flex().gap(10).items_center()
         .child(div().text_size(14).font_semibold().text_color(t.foreground).child("AI Usage"))

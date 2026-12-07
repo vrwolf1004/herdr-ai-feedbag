@@ -89,6 +89,20 @@ herdr plugin install vrwolf1004/herdr-ai-feedbag
 | `rows` | Check the required sidebar rows |
 
 On Windows, append `-windows` to each action ID. Full setup and invocation instructions are in the [usage guide](docs/usage.md).
+
+### TUI block (sidebar dock)
+
+Run from cmd (Windows) in the plugin folder:
+
+```bat
+python -X utf8 src\feedbag.py ensure
+```
+
+The block runs in the `herdr-dock` pane's shell. Press `Ctrl+C` in that pane to stop it and return to the cmd prompt; the block disappears until `ensure` runs again.
+
+### GUI mod (window)
+
+Open it from the palette with `herdr-ai-feedbag: open`, or run `scripts\open-app-window.bat`. The window can be dragged. It runs `src/app_usage.py` once per open and on each `↻ Refresh` click. Press `Esc` or `Ctrl+C` to close it.
 `start` checks that the feedbag pane still exists as well as the host heartbeat, and recreates the block if the pane was closed.
 
 ## Requirements

@@ -213,9 +213,10 @@ def keep_at_bottom(workspace_id):
 # ---------------------------------------------------------------- ensure / stop / refresh
 
 
-def host_command(state_dir, config_dir, pane_id):
+def host_command(state_dir, config_dir):
+    # pane 셸에는 HERDR_PANE_ID 가 있어 --pane 은 생략한다 (parser 기본값이 그 값이다)
     script = os.path.abspath(__file__)
-    command = [sys.executable, "-X", "utf8", script, "host", "--state", state_dir, "--pane", pane_id]
+    command = [sys.executable, "-X", "utf8", script, "host", "--state", state_dir]
     if config_dir:
         command += ["--config", config_dir]
     return command
@@ -243,7 +244,7 @@ def cmd_ensure(args):
     state.write("starting", str(time.time()))
     _, pane_id = ensure_workspace(state)
     state.remove("stop")
-    herdr_api.cli("pane", "run", pane_id, *host_command(args.state, args.config, pane_id))
+    herdr_api.cli("pane", "run", pane_id, *host_command(args.state, args.config))
     return 0
 
 
@@ -304,6 +305,8 @@ class Host:
         """상세 화면에서 누른 키. t 는 테마, l 은 언어를 다음 값으로 바꾼다. Ctrl+H 는 도움말 팝업을 여닫는다."""
         if key == "":  # Ctrl+H (Backspace 도 같은 값이라 함께 토글된다. 입력 줄이 없어서 문제 없다)
             self.help_open = not self.help_open
+        elif key == "\x03":  # Ctrl+C: host 루프를 끝내면 pane 의 셸(cmd) 프롬프트로 돌아간다
+            self.state.write("stop", str(time.time()))
         elif key == "t":
             self.theme = next_choice(self.theme, list(THEMES))
             self.state.write("theme", self.theme)

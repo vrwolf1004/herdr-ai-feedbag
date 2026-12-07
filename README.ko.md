@@ -103,7 +103,7 @@ python -X utf8 src\feedbag.py ensure
 
 ### GUI 모드 (창)
 
-팔레트에서 `herdr-ai-feedbag: open`을 선택하거나 `scripts\open-app-window.bat`을 실행해 엽니다. 창은 드래그로 옮길 수 있습니다. 열 때와 `↻ Refresh` 클릭마다 `src/app_usage.py`를 한 번 실행합니다. `Esc` 또는 `Ctrl+C`를 누르면 창이 닫힙니다.
+팔레트에서 `herdr-ai-feedbag: open`을 선택하거나 `scripts\open-plugin.bat`을 실행해 `app window`를 고르면 엽니다. 창은 드래그로 옮길 수 있습니다. 열 때와 `↻ Refresh` 클릭마다 `src/app_usage.py`를 한 번 실행합니다. `Esc` 또는 `Ctrl+C`를 누르면 창이 닫힙니다.
 
 ## 요구 사항
 
@@ -119,7 +119,6 @@ python -X utf8 src\feedbag.py ensure
 - [구조 및 동작 방식](docs/architecture.md)
 - [개발과 테스트](docs/development.md)
 - [할 일](docs/todo.md)
-- [추가 항목](docs/readme-extras.ko.md): README에서 옮긴 항목
 
 ## 프로젝트 응원하기
 

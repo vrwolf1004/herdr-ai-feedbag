@@ -165,11 +165,6 @@ def is_sidebar(pane):
     return any(name.startswith(SIDEBAR_TOKEN_PREFIX) for name in (pane.get("tokens") or {}))
 
 
-def foreign_tokens(pane):
-    """이 플러그인(fb_*)이 아닌 토큰이 있는지. 예전 feedbag 토큰은 ttl 이 지나면 사라지므로 빈 pane 으로 본다."""
-    return any(not name.startswith("fb_") for name in (pane.get("tokens") or {}))
-
-
 def ensure_intro(workspace_id, new_pane, cwd):
     """도크 블록이 3개이고 소개 칸이 없으면 빈 4번째 칸에 소개 문구를 띄운다. 이미 있으면 아무것도 하지 않는다."""
     agent_panes = {a["pane_id"] for a in herdr_api.cli("agent", "list").get("agents", [])}

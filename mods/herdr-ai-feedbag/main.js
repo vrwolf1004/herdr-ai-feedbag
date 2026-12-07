@@ -5,8 +5,7 @@ import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
 import { exec, theme, props, closeOverlay } from "herdr";
 
-// Where the herdr-ai-feedbag repo is cloned. Change this to your own path.
-const ROOT = "C:/work/app/herdr-ai-feedbag";
+const PLUGIN_ID = "herdr-ai-feedbag";
 const BAR_WIDTH = 220;
 
 const LABEL = { claude: "Claude Code", copilot: "GitHub Copilot", codex: "OpenAI Codex", gemini: "Gemini CLI" };
@@ -28,6 +27,13 @@ function resetText(iso) {
   return "resets " + d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
 }
 
+// The folder of the enabled local install, from `herdr plugin list` (same lookup as herdr-dock-grid).
+async function pluginRoot() {
+  const r = await exec("herdr", ["plugin", "list"], { timeout: 10000 }).catch(() => null);
+  const m = r && r.stdout.match(new RegExp("^- " + PLUGIN_ID + " \\(.*\\) enabled \\[local:(.+)\\]$", "m"));
+  return m ? m[1].trim() : null;
+}
+
 export default class FeedbagView extends View {
   init(_props, cx) {
     this.handle = cx.focus_handle();
@@ -42,8 +48,11 @@ export default class FeedbagView extends View {
     this.error = "";
     cx.notify();
     cx.spawn(async (cx) => {
-      const r = await exec("python", ["-X", "utf8", ROOT + "/src/app_usage.py"], { cwd: ROOT, timeout: 60000 })
-        .catch((e) => ({ stdout: "", stderr: String(e) }));
+      const root = await pluginRoot();
+      const r = root
+        ? await exec("python", ["-X", "utf8", root + "/src/app_usage.py"], { cwd: root, timeout: 60000 })
+            .catch((e) => ({ stdout: "", stderr: String(e) }))
+        : { stdout: "", stderr: "herdr-ai-feedbag is not installed as a local plugin" };
       try {
         this.services = JSON.parse(r.stdout);
       } catch {
@@ -87,7 +96,7 @@ export default class FeedbagView extends View {
     return v_flex()
       .id("herdr-ai-feedbag")
       .track_focus(this.handle)
-      .on_key_down((e) => { if (e.key === "escape") return closeOverlay(props().overlay); })
+      .on_key_down((e) => { if (e.keystroke === "escape" || e.keystroke === "ctrl-c") return closeOverlay(props().overlay); })
       .size_full().min_h(0).p(14).gap(12).bg(t.popover).text_size(12)
       .child(h_flex().gap(10).items_center()
         .child(div().text_size(14).font_semibold().text_color(t.foreground).child("AI Usage"))

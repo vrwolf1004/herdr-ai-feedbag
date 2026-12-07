@@ -102,7 +102,7 @@ The block runs in the `herdr-dock` pane's shell. Press `Ctrl+C` in that pane to 
 
 ### GUI mod (window)
 
-Open it from the palette with `herdr-ai-feedbag: open`, or run `scripts\open-app-window.bat`. The window can be dragged. It runs `src/app_usage.py` once per open and on each `↻ Refresh` click. Press `Esc` or `Ctrl+C` to close it.
+Open it from the palette with `herdr-ai-feedbag: open`, or run `scripts\open-plugin.bat` and choose `app window`. The window can be dragged. It runs `src/app_usage.py` once per open and on each `↻ Refresh` click. Press `Esc` or `Ctrl+C` to close it.
 `start` checks that the feedbag pane still exists as well as the host heartbeat, and recreates the block if the pane was closed.
 
 ## Requirements
@@ -119,7 +119,6 @@ Open it from the palette with `herdr-ai-feedbag: open`, or run `scripts\open-app
 - [Architecture](docs/architecture.md)
 - [Development and tests](docs/development.md)
 - [TODO](docs/todo.md)
-- [Additional sections](docs/readme-extras.md): sections moved out of this README
 
 ## Support the project
 

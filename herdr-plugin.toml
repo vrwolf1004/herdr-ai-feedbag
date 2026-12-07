@@ -11,6 +11,9 @@ description = "Claude Code, GitHub Copilot, Codex and Gemini plan usage in one b
 
 # ---------------------------------------------------------------- Linux / macOS
 
+# TUI 실행 명령. scripts/open-plugin.bat 의 "tui here" 가 이 줄을 읽어 플러그인 폴더에서 실행한다.
+tui = "python -X utf8 src/usage_view.py"
+
 [[startup]]
 platforms = ["linux", "macos"]
 command = ["python3", "-X", "utf8", "src/feedbag.py", "ensure"]

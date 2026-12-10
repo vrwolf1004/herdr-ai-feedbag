@@ -1,5 +1,6 @@
 {
-  "detail.help": "[t] theme   [l] language   [Ctrl+C] quit",
+  "quit.confirm": "Quit? Press y to quit, any other key to stay",
+  "detail.help": "[t] theme   [l] language   [Ctrl+Q] quit   [Esc] close help",
   "hint.help": "Ctrl+H help",
   "detail.resets": "resets {time}",
   "detail.unlimited": "unlimited",
@@ -21,7 +22,7 @@
   "error.http": "HTTP {detail}",
   "error.no_quota_data": "no quota data",
   "services.title": "choose services",
-  "services.help": "↑↓ move · Space on/off · Enter save · q cancel",
+  "services.help": "↑↓ move · Space on/off · Enter save · Ctrl+Q quit",
   "services.status_ok": "logged in",
   "services.status_missing": "not logged in",
   "services.status_expired": "login expired",

@@ -67,7 +67,7 @@ herdr plugin action invoke start-windows --plugin herdr-ai-feedbag   # windows
 herdr plugin action invoke start --plugin herdr-ai-feedbag           # linux / macos
 ```
 
-If you closed the feedbag pane with Ctrl+C, run "feedbag: show usage block" from the herdr command palette, run the command above, or create any workspace to bring it back. Typing just `start` in a shell does not work (in PowerShell it is `Start-Process`).
+If you closed the feedbag pane with Ctrl+Q, run "feedbag: show usage block" from the herdr command palette, run the command above, or create any workspace to bring it back. Typing just `start` in a shell does not work (in PowerShell it is `Start-Process`).
 
 Bind one to a key if you use it often:
 
@@ -160,10 +160,11 @@ The feedbag pane reads keys directly on Windows; no Enter is needed.
 
 | Key | Action |
 | --- | --- |
-| `Ctrl+H` | Shows or hides the help popup. Backspace sends the same key code, so it toggles the popup too |
+| `Ctrl+H` | Opens the help popup. Backspace sends the same key code, so it opens the popup too |
+| `Esc` | Closes the help popup |
 | `t` | Next theme: phosphor green → amber → terminal default. Saved in the state folder (`theme`) |
 | `l` | Next language: system → `en` → `ko` → `ru` → `fr` → `es` → `de` → `ja` → system. Saved in the state folder (`lang`) |
-| `Ctrl+C` | Stops the dashboard |
+| `Ctrl+Q` | Stops the dashboard after you press `y` to confirm |
 
 A language picked with `l` wins over the order above for the dashboard. Choosing `system` removes the saved choice. The theme changes the base text color only; the usage bars keep their green, yellow, and red levels.
 

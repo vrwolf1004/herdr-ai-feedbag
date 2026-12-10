@@ -24,6 +24,7 @@ ANSI_RED = "\033[31m"
 STATUS_COLORS = {"ok": ANSI_GREEN, "expired": ANSI_YELLOW, "missing": ANSI_RED}
 
 UP, DOWN, TOGGLE, SAVE, QUIT = "up", "down", "toggle", "save", "quit"
+ASK_QUIT, YES = "ask_quit", "yes"  # Ctrl+Q 는 종료를 묻고, 뒤의 y 가 끝낸다
 
 
 def read_key():
@@ -43,11 +44,13 @@ def read_key():
             ch = sys.stdin.read(1)
             if ch == "\x1b":
                 if sys.stdin.read(1) != "[":
-                    return QUIT
+                    return None
                 return {"A": UP, "B": DOWN}.get(sys.stdin.read(1))
         finally:
             termios.tcsetattr(fd, termios.TCSADRAIN, saved)
-    return {"k": UP, "j": DOWN, " ": TOGGLE, "\r": SAVE, "\n": SAVE, "q": QUIT, "\x1b": QUIT, "\x03": QUIT}.get(ch)
+    if ch in ("y", "Y"):
+        return YES
+    return {"k": UP, "j": DOWN, " ": TOGGLE, "\r": SAVE, "\n": SAVE, "\x11": ASK_QUIT}.get(ch)
 
 
 class Screen:
@@ -60,9 +63,18 @@ class Screen:
         self.status = {name: providers.login_status(name, config_dir) for name in self.items}
         self.cursor = 0
         self.message = ""
+        self.quit_asked = False  # Ctrl+Q 뒤에 y 를 기다리는 중인지
 
     def apply(self, key):
         """키 하나를 반영한다. 끝낼 때는 저장 여부(True/False)를, 계속할 때는 None 을 돌려준다."""
+        if key == ASK_QUIT:
+            self.quit_asked = True
+            self.message = t("quit.confirm")
+            return None
+        if self.quit_asked:  # Ctrl+Q 뒤에는 y 만 끝내고, 다른 키는 취소한다
+            self.quit_asked = False
+            self.message = ""
+            return False if key == YES else None
         if key == UP:
             self.cursor = (self.cursor - 1) % len(self.items)
         elif key == DOWN:

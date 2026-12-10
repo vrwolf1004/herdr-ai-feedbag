@@ -295,13 +295,20 @@ class Host:
         if self.saved_lang:
             i18n.set_language(self.saved_lang)
         self.help_open = False  # Ctrl+H 도움말 팝업
+        self.quit_asked = False  # Ctrl+Q 를 눌러 종료를 묻는 중인지
 
     def handle_key(self, key):
         """상세 화면에서 누른 키. t 는 테마, l 은 언어를 다음 값으로 바꾼다. Ctrl+H 는 도움말 팝업을 여닫는다."""
-        if key == "":  # Ctrl+H (Backspace 도 같은 값이라 함께 토글된다. 입력 줄이 없어서 문제 없다)
-            self.help_open = not self.help_open
-        elif key == "\x03":  # Ctrl+C: host 루프를 끝내면 pane 의 셸(cmd) 프롬프트로 돌아간다
-            self.state.write("stop", str(time.time()))
+        if key == "":  # Ctrl+H: 도움말을 연다 (닫기는 Esc)
+            self.help_open = True
+        elif key == "\x1b":  # Esc: 도움말이 떠 있으면 도움말만 닫는다
+            self.help_open = False
+        elif self.quit_asked:  # Ctrl+Q 뒤에는 y 만 끝내고, 다른 키는 취소한다
+            self.quit_asked = False
+            if key == "y":
+                self.state.write("stop", str(time.time()))
+        elif key == "\x11":  # Ctrl+Q: 묻고 끝낸다
+            self.quit_asked = True
         elif key == "t":
             self.theme = next_choice(self.theme, list(THEMES))
             self.state.write("theme", self.theme)
@@ -430,6 +437,8 @@ class Host:
         if self.help_open:
             rows = [row.strip() for row in i18n.t("detail.help").split("   ")]
             render.overlay(lines, render.box(rows, title=i18n.t("hint.help")))
+        if self.quit_asked:
+            lines = lines + [i18n.t("quit.confirm")]
         color = THEMES[self.theme]
         # 안쪽 색 초기화(\033[0m) 뒤에도 테마 색이 이어지도록 다시 넣는다
         lines = [color + line.replace(render.ANSI_RESET, render.ANSI_RESET + color) + render.ANSI_RESET for line in lines]

@@ -1,5 +1,6 @@
 {
-  "detail.help": "[t] tema   [l] idioma   [Ctrl+C] salir",
+  "quit.confirm": "¿Salir? Pulsa y para salir, otra tecla para quedarte",
+  "detail.help": "[t] tema   [l] idioma   [Ctrl+Q] salir   [Esc] cerrar ayuda",
   "hint.help": "Ctrl+H ayuda",
   "detail.resets": "se reinicia {time}",
   "detail.unlimited": "ilimitado",
@@ -21,7 +22,7 @@
   "error.http": "HTTP {detail}",
   "error.no_quota_data": "sin datos de cuota",
   "services.title": "elegir servicios",
-  "services.help": "↑↓ mover · Espacio activar/desactivar · Enter guardar · q cancelar",
+  "services.help": "↑↓ mover · Espacio on/off · Intro guardar · Ctrl+Q salir",
   "services.status_ok": "sesión iniciada",
   "services.status_missing": "sin sesión",
   "services.status_expired": "sesión caducada",

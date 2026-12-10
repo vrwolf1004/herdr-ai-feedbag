@@ -1,5 +1,6 @@
 {
-  "detail.help": "[t] テーマ   [l] 言語   [Ctrl+C] 終了",
+  "quit.confirm": "終了しますか？ y で終了、他のキーで取り消し",
+  "detail.help": "[t] テーマ   [l] 言語   [Ctrl+Q] 終了   [Esc] ヘルプを閉じる",
   "hint.help": "Ctrl+H ヘルプ",
   "detail.resets": "{time} にリセット",
   "detail.unlimited": "無制限",
@@ -21,7 +22,7 @@
   "error.http": "HTTP {detail}",
   "error.no_quota_data": "使用量データなし",
   "services.title": "サービス選択",
-  "services.help": "↑↓ 移動 · Space オン/オフ · Enter 保存 · q キャンセル",
+  "services.help": "↑↓ 移動 · Space 切替 · Enter 保存 · Ctrl+Q 終了",
   "services.status_ok": "ログイン済み",
   "services.status_missing": "ログインが必要",
   "services.status_expired": "ログイン期限切れ",

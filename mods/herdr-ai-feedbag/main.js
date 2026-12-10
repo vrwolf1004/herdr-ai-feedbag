@@ -1,9 +1,12 @@
 // herdr-app GUI for herdr-ai-feedbag: usage per service (read-only, from src/app_usage.py).
 // Shows each enabled service's usage windows as bars. Refresh re-runs the script; nothing is polled.
 
-import { View, div } from "gpui-kit";
+import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { exec, theme, props, closeOverlay } from "herdr";
+import { exec, theme, props, closeOverlay, openOverlay } from "herdr";
+
+// Ctrl+Q or ✕ asks before closing this window; the shipped confirm mod runs the close on Enter.
+const askClose = () => openOverlay({ mod: "confirm", kind: "dialog", props: { title: "Close this window?", detail: "Enter closes it. Esc keeps it open.", command: { name: "overlay.close", args: { id: props().overlay } } } });
 
 const PLUGIN_ID = "herdr-ai-feedbag";
 const BAR_WIDTH = 220;
@@ -96,7 +99,7 @@ export default class FeedbagView extends View {
     return v_flex()
       .id("herdr-ai-feedbag")
       .track_focus(this.handle)
-      .on_key_down((e) => { if (e.keystroke === "escape" || e.keystroke === "ctrl-c") return closeOverlay(props().overlay); })
+      .on_key_down((e) => { if (e.keystroke === "ctrl-q") return askClose(); })
       .size_full().min_h(0).p(14).gap(12).bg(t.popover).text_size(12)
       .child(h_flex().gap(10).items_center()
         .child(div().text_size(14).font_semibold().text_color(t.foreground).child("AI Usage"))
@@ -104,7 +107,12 @@ export default class FeedbagView extends View {
         .child(div().id("herdr-ai-feedbag-refresh").px(12).h(26).rounded(7).bg(t.raised).border(1).border_color(t.border)
           .flex().items_center().text_color(t.foreground)
           .on_click((_e, cx) => { if (!this.busy) this.load(cx); })
-          .child(this.busy ? "loading…" : "↻ Refresh")))
+          .child(this.busy ? "loading…" : "↻ Refresh"))
+        // ✕ on the title line's right: same as Ctrl+Q (asks before closing)
+        .child(div().id("herdr-ai-feedbag-close").size(26).flex().items_center().justify_center().rounded(7)
+          .border(1).border_color(t.border).bg(t.raised).hover((el) => el.bg(t.border)).cursor_pointer()
+          .tooltip("Close").on_click(() => askClose())
+          .child(svg("icons/lucide/x.svg").size(14).text_color(t.foreground))))
       .child(div().flex_1().min_h(0).overflow_y_scroll().child(body));
   }
 }

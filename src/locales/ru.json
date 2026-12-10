@@ -1,5 +1,6 @@
 {
-  "detail.help": "[t] тема   [l] язык   [Ctrl+C] выход",
+  "quit.confirm": "Выйти? y — выход, любая другая клавиша — остаться",
+  "detail.help": "[t] тема   [l] язык   [Ctrl+Q] выход   [Esc] закрыть справку",
   "hint.help": "Ctrl+H справка",
   "detail.resets": "сброс {time}",
   "detail.unlimited": "без лимита",
@@ -21,7 +22,7 @@
   "error.http": "HTTP {detail}",
   "error.no_quota_data": "нет данных о квоте",
   "services.title": "выбор сервисов",
-  "services.help": "↑↓ перемещение · Пробел вкл/выкл · Enter сохранить · q отмена",
+  "services.help": "↑↓ перемещение · Space вкл/выкл · Enter сохранить · Ctrl+Q выход",
   "services.status_ok": "вход выполнен",
   "services.status_missing": "нужен вход",
   "services.status_expired": "вход истёк",

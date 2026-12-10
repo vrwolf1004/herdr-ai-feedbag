@@ -47,7 +47,7 @@ Dashboard (`feedbag` pane):
 ╰──────────────────────────────────────────────╯
 ```
 
-Press `Ctrl+H` to open the help popup over the dashboard. Press `Ctrl+H` again to close it:
+Press `Ctrl+H` to open the help popup over the dashboard. Press `Esc` to close it:
 
 ```text
         ╭──────────────────────────────╮
@@ -55,7 +55,7 @@ Press `Ctrl+H` to open the help popup over the dashboard. Press `Ctrl+H` again t
         ├──────────────────────────────┤
         │ [t] theme                    │
         │ [l] language                 │
-        │ [Ctrl+C] quit                │
+        │ [Ctrl+Q] quit                │
         ╰──────────────────────────────╯
 ```
 
@@ -67,10 +67,11 @@ Keys work at once; no Enter needed (Windows).
 
 | Key | Action |
 | --- | --- |
-| `Ctrl+H` | Show or hide the help popup (Backspace also toggles it when nothing is typed) |
+| `Ctrl+H` | Open the help popup (Backspace sends the same key, so it opens the popup too) |
+| `Esc` | Close the help popup |
 | `t` | Next theme: phosphor green → amber → terminal default (saved) |
 | `l` | Next language: system → en → ko → ru → fr → es → de → ja → system (saved) |
-| `Ctrl+C` | Stop the dashboard |
+| `Ctrl+Q` | Stop the dashboard (asks for `y` first) |
 
 ## Installation
 
@@ -98,7 +99,7 @@ Run from cmd (Windows) in the plugin folder:
 python -X utf8 src\feedbag.py ensure
 ```
 
-The block runs in the `herdr-dock` pane's shell. Press `Ctrl+C` in that pane to stop it and return to the cmd prompt; the block disappears until `ensure` runs again.
+The block runs in the `herdr-dock` pane's shell. Press `Ctrl+Q` (then `y`) in that pane to stop it and return to the cmd prompt; the block disappears until `ensure` runs again.
 
 ### GUI mod (window)
 

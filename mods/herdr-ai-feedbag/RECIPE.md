@@ -18,9 +18,9 @@ A draggable window, 560 px wide and 420 px high. It opens centered over the herd
 
 - **Opening**: the window runs the usage script once and shows a "loading…" state until it returns, then the blocks.
 - **Refresh** (click the "↻ Refresh" button): runs the script again. Nothing runs in the background between openings.
-- **Escape or Ctrl+C**: closes the window.
+- **Ctrl+Q or the ✕ button**: asks `Close this window?`, then closes the window on Enter. Escape and Ctrl+C do nothing here.
 - **Other services**: an error in one service does not hide the others. Each block shows its own state.
-- The window does not stay open by itself; it closes when Escape or Ctrl+C is pressed or the palette item is run again.
+- The window does not stay open by itself; it closes when Ctrl+Q (then Enter) or ✕ is used, or when the palette item is run again.
 
 ## Built from
 
@@ -28,7 +28,7 @@ A draggable window, 560 px wide and 420 px high. It opens centered over the herd
 - **main.js** imports: `View`, `div` from `gpui-kit`; `v_flex`, `h_flex` from `gpui-base`; `exec`, `theme`, `props`, `closeOverlay` from `herdr`.
 - **Data**: `pluginRoot()` runs `exec("herdr", ["plugin", "list"])` and takes the folder from the line `- herdr-ai-feedbag (...) enabled [local:<folder>]`. Then it runs `exec("python", ["-X", "utf8", root + "/src/app_usage.py"], { cwd: root, timeout: 60000 })`. The script prints JSON with one entry per enabled service, each with its usage windows, reset times and an optional error code.
 - **Plugin folder**: found at run time, not hard-coded. Install the plugin repo as a local herdr plugin (enabled), so `herdr plugin list` shows its folder. If it is not installed, the window shows `herdr-ai-feedbag is not installed as a local plugin`.
-- **Escape and Ctrl+C**: `on_key_down` with `e.keystroke === "escape"` or `e.keystroke === "ctrl-c"` calls `closeOverlay(props().overlay)`. `keystroke` is the whole chord, as defined by `KeyEvent` in `gpui-kit.d.ts`.
+- **Ctrl+Q and ✕**: `on_key_down` with `e.keystroke === "ctrl-q"` calls `askClose()`, the same confirm as the ✕ button. `keystroke` is the whole chord, as defined by `KeyEvent` in `gpui-kit.d.ts`.
 - **Art**: no images; all shapes are `div()` with rounded corners and borders from `theme()`.
 
 ## Watch out
@@ -46,4 +46,4 @@ A draggable window, 560 px wide and 420 px high. It opens centered over the herd
 - With the plugin repo cloned and `ROOT` set, the window opens and can be dragged, and lists each service you are logged in to, with bars and reset times.
 - Clicking "↻ Refresh" updates the bars and the button shows "loading…" while it runs.
 - A service you are not logged in to shows `not logged in` and the other services still show their bars.
-- Escape or Ctrl+C closes the window.
+- Ctrl+Q or ✕ asks, then closes the window on Enter.

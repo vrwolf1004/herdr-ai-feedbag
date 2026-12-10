@@ -68,7 +68,7 @@ herdr plugin action invoke start-windows --plugin herdr-ai-feedbag   # windows
 herdr plugin action invoke start --plugin herdr-ai-feedbag           # linux / macos
 ```
 
-feedbag pane을 Ctrl+C로 닫았으면 herdr 명령 팔레트에서 "feedbag: show usage block"을 실행하거나, 위 명령을 실행하거나, workspace를 하나 만들면 다시 뜹니다. 셸에 `start`만 치면 PowerShell의 `Start-Process`가 실행되니 주의하세요.
+feedbag pane을 Ctrl+Q로 닫았으면 herdr 명령 팔레트에서 "feedbag: show usage block"을 실행하거나, 위 명령을 실행하거나, workspace를 하나 만들면 다시 뜹니다. 셸에 `start`만 치면 PowerShell의 `Start-Process`가 실행되니 주의하세요.
 
 ## 4. 표시 내용
 
@@ -151,10 +151,11 @@ feedbag pane은 Windows에서 키를 바로 읽습니다. Enter는 필요 없습
 
 | 키 | 기능 |
 | --- | --- |
-| `Ctrl+H` | 도움말 팝업을 열거나 닫습니다. Backspace도 같은 키 코드라 함께 토글됩니다 |
+| `Ctrl+H` | 도움말 팝업을 엽니다. Backspace도 같은 키 코드라 함께 열립니다 |
+| `Esc` | 도움말 팝업을 닫습니다 |
 | `t` | 다음 테마: 형광 녹색 → 호박색 → 터미널 기본색. 상태 폴더(`theme`)에 저장됩니다 |
 | `l` | 다음 언어: 시스템 → `en` → `ko` → `ru` → `fr` → `es` → `de` → `ja` → 시스템. 상태 폴더(`lang`)에 저장됩니다 |
-| `Ctrl+C` | 대시보드를 멈춥니다 |
+| `Ctrl+Q` | `y` 확인 후 대시보드를 멈춥니다 |
 
 `l`로 고른 언어는 대시보드에서 위 순서보다 우선합니다. `시스템`을 고르면 저장값을 지웁니다. 테마는 기본 글자색만 바꾸고, 사용량 막대의 녹색·노란색·빨간색 단계는 그대로입니다.
 

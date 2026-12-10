@@ -1,5 +1,6 @@
 {
-  "detail.help": "[t] Thema   [l] Sprache   [Strg+C] beenden",
+  "quit.confirm": "Beenden? y zum Beenden, andere Taste zum Bleiben",
+  "detail.help": "[t] Thema   [l] Sprache   [Strg+Q] beenden   [Esc] Hilfe schließen",
   "hint.help": "Strg+H Hilfe",
   "detail.resets": "Reset {time}",
   "detail.unlimited": "unbegrenzt",
@@ -21,7 +22,7 @@
   "error.http": "HTTP {detail}",
   "error.no_quota_data": "keine Kontingentdaten",
   "services.title": "Dienste auswählen",
-  "services.help": "↑↓ bewegen · Leertaste an/aus · Enter speichern · q abbrechen",
+  "services.help": "↑↓ bewegen · Leertaste an/aus · Enter speichern · Strg+Q beenden",
   "services.status_ok": "angemeldet",
   "services.status_missing": "nicht angemeldet",
   "services.status_expired": "Anmeldung abgelaufen",

@@ -1,5 +1,6 @@
 {
-  "detail.help": "[t] thème   [l] langue   [Ctrl+C] quitter",
+  "quit.confirm": "Quitter ? y pour quitter, une autre touche pour rester",
+  "detail.help": "[t] thème   [l] langue   [Ctrl+Q] quitter   [Échap] fermer l'aide",
   "hint.help": "Ctrl+H aide",
   "detail.resets": "réinit. {time}",
   "detail.unlimited": "illimité",
@@ -21,7 +22,7 @@
   "error.http": "HTTP {detail}",
   "error.no_quota_data": "aucune donnée de quota",
   "services.title": "choisir les services",
-  "services.help": "↑↓ déplacer · Espace activer/désactiver · Entrée enregistrer · q annuler",
+  "services.help": "↑↓ déplacer · Espace on/off · Entrée enregistrer · Ctrl+Q quitter",
   "services.status_ok": "connecté",
   "services.status_missing": "non connecté",
   "services.status_expired": "connexion expirée",

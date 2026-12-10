@@ -1,5 +1,6 @@
 {
-  "detail.help": "[t] 테마   [l] 언어   [Ctrl+C] 종료",
+  "quit.confirm": "종료할까요? y 를 누르면 종료, 다른 키는 취소",
+  "detail.help": "[t] 테마   [l] 언어   [Ctrl+Q] 종료   [Esc] 도움말 닫기",
   "hint.help": "Ctrl+H 도움말",
   "detail.resets": "{time} 리셋",
   "detail.unlimited": "무제한",
@@ -21,7 +22,7 @@
   "error.http": "HTTP {detail}",
   "error.no_quota_data": "사용량 정보 없음",
   "services.title": "서비스 선택",
-  "services.help": "↑↓ 이동 · Space 켜기/끄기 · Enter 저장 · q 취소",
+  "services.help": "↑↓ 이동 · Space 켜기/끄기 · Enter 저장 · Ctrl+Q 종료",
   "services.status_ok": "로그인됨",
   "services.status_missing": "로그인 필요",
   "services.status_expired": "로그인 만료",

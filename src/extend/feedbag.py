@@ -48,19 +48,19 @@ grid_src = _grid_src()
 if grid_src is None:
     sys.exit("herdr-dock-grid 가 링크되어 있지 않습니다. 먼저 herdr plugin link <herdr-dock-grid 경로> 를 실행하세요.")
 sys.path.insert(0, grid_src)
-import dock_layout as dock
-import herdr_api
+from dockgrid_core import dock_layout as dock
+from dockgrid_extend import herdr_api
 FEEDBAG_KEY = "herdr-ai-feedbag"
-import i18n
-import providers
-import render
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # src 루트: core, extend 패키지를 찾는다
+from core import i18n
+from extend import providers, render
 
 PLUGIN_ID = "herdr-ai-feedbag"
 SOURCE = f"plugin:{PLUGIN_ID}"
 # 하단 고정 블록을 두는 공용 workspace. 다른 플러그인도 같은 이름을 찾아 pane 을 나눠 들어오면
 # agents 패널에서 feedbag 과 함께 맨 아래에 모인다.
 DOCK_LABEL = "herdr-dock"
-# 도크 블록이 3개일 때 빈 4번째 칸에 띄우는 소개 pane 의 이름 (정의는 intro.py 에 있다)
+# 도크 블록이 3개일 때 빈 4번째 칸에 띄우는 소개 pane 의 이름 (정의는 herdr-dock-grid 의 intro.py 에 있다)
 INTRO_LABEL = "herdr-dock-intro"
 INTRO_SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "intro.py")
 AGENT_ID = "feedbag"

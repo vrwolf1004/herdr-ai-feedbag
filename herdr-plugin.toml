@@ -12,108 +12,108 @@ description = "Claude Code, GitHub Copilot, Codex and Gemini plan usage in one b
 # ---------------------------------------------------------------- Linux / macOS
 
 # TUI 실행 명령. scripts/open-plugin.bat 의 "tui here" 가 이 줄을 읽어 플러그인 폴더에서 실행한다.
-tui = "python -X utf8 src/usage_view.py"
+tui = "python -X utf8 src/extend/usage_view.py"
 
 [[startup]]
 platforms = ["linux", "macos"]
-command = ["python3", "-X", "utf8", "src/feedbag.py", "ensure"]
+command = ["python3", "-X", "utf8", "src/extend/feedbag.py", "ensure"]
 
 [[events]]
 on = "workspace.created"
 platforms = ["linux", "macos"]
-command = ["python3", "-X", "utf8", "src/feedbag.py", "ensure"]
+command = ["python3", "-X", "utf8", "src/extend/feedbag.py", "ensure"]
 
 [[actions]]
 id = "start"
 title = "feedbag: show usage block"
 platforms = ["linux", "macos"]
 contexts = ["global"]
-command = ["python3", "-X", "utf8", "src/feedbag.py", "ensure"]
+command = ["python3", "-X", "utf8", "src/extend/feedbag.py", "ensure"]
 
 [[actions]]
 id = "refresh"
 title = "feedbag: refresh usage now"
 platforms = ["linux", "macos"]
 contexts = ["global"]
-command = ["python3", "-X", "utf8", "src/feedbag.py", "refresh"]
+command = ["python3", "-X", "utf8", "src/extend/feedbag.py", "refresh"]
 
 [[actions]]
 id = "stop"
 title = "feedbag: hide usage block"
 platforms = ["linux", "macos"]
 contexts = ["global"]
-command = ["python3", "-X", "utf8", "src/feedbag.py", "stop"]
+command = ["python3", "-X", "utf8", "src/extend/feedbag.py", "stop"]
 
 [[actions]]
 id = "services"
 title = "feedbag: choose services"
 platforms = ["linux", "macos"]
 contexts = ["global"]
-command = ["python3", "-X", "utf8", "src/feedbag.py", "services"]
+command = ["python3", "-X", "utf8", "src/extend/feedbag.py", "services"]
 
 [[actions]]
 id = "rows"
 title = "feedbag: check sidebar rows"
 platforms = ["linux", "macos"]
 contexts = ["global"]
-command = ["python3", "-X", "utf8", "src/feedbag.py", "rows"]
+command = ["python3", "-X", "utf8", "src/extend/feedbag.py", "rows"]
 
 [[panes]]
 id = "services"
 title = "feedbag services"
 platforms = ["linux", "macos"]
 placement = "overlay"
-command = ["python3", "-X", "utf8", "src/feedbag.py", "services-ui"]
+command = ["python3", "-X", "utf8", "src/extend/feedbag.py", "services-ui"]
 
 # ---------------------------------------------------------------- Windows
 
 [[startup]]
 platforms = ["windows"]
-command = ["python", "-X", "utf8", "src/feedbag.py", "ensure"]
+command = ["python", "-X", "utf8", "src/extend/feedbag.py", "ensure"]
 
 [[events]]
 on = "workspace.created"
 platforms = ["windows"]
-command = ["python", "-X", "utf8", "src/feedbag.py", "ensure"]
+command = ["python", "-X", "utf8", "src/extend/feedbag.py", "ensure"]
 
 [[actions]]
 id = "start-windows"
 title = "feedbag: show usage block"
 platforms = ["windows"]
 contexts = ["global"]
-command = ["python", "-X", "utf8", "src/feedbag.py", "ensure"]
+command = ["python", "-X", "utf8", "src/extend/feedbag.py", "ensure"]
 
 [[actions]]
 id = "refresh-windows"
 title = "feedbag: refresh usage now"
 platforms = ["windows"]
 contexts = ["global"]
-command = ["python", "-X", "utf8", "src/feedbag.py", "refresh"]
+command = ["python", "-X", "utf8", "src/extend/feedbag.py", "refresh"]
 
 [[actions]]
 id = "stop-windows"
 title = "feedbag: hide usage block"
 platforms = ["windows"]
 contexts = ["global"]
-command = ["python", "-X", "utf8", "src/feedbag.py", "stop"]
+command = ["python", "-X", "utf8", "src/extend/feedbag.py", "stop"]
 
 [[actions]]
 id = "services-windows"
 title = "feedbag: choose services"
 platforms = ["windows"]
 contexts = ["global"]
-command = ["python", "-X", "utf8", "src/feedbag.py", "services"]
+command = ["python", "-X", "utf8", "src/extend/feedbag.py", "services"]
 
 [[actions]]
 id = "rows-windows"
 title = "feedbag: check sidebar rows"
 platforms = ["windows"]
 contexts = ["global"]
-command = ["python", "-X", "utf8", "src/feedbag.py", "rows"]
+command = ["python", "-X", "utf8", "src/extend/feedbag.py", "rows"]
 
 [[panes]]
 id = "services-windows"
 title = "feedbag services"
 platforms = ["windows"]
 placement = "overlay"
-command = ["python", "-X", "utf8", "src/feedbag.py", "services-ui"]
+command = ["python", "-X", "utf8", "src/extend/feedbag.py", "services-ui"]

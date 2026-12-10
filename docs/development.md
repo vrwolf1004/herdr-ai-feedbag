@@ -11,12 +11,18 @@ herdr-ai-feedbag/
 ├── LICENSE
 ├── docs/                        사용법, 문제 해결, 구조, 개발, 할 일
 ├── src/
-│   ├── feedbag.py               명령(ensure, host, refresh, stop, services, rows)과 host 루프
-│   ├── providers.py             Claude, Copilot, Codex, Gemini 사용량 조회, 로그인 정보 읽기
-│   ├── render.py                사이드바 토큰, 애니메이션 막대, 상세 화면 (순수 함수)
-│   ├── services.py              서비스 선택 화면 (overlay pane, config.json 저장)
-│   ├── rows.py                  config.toml에 빠진 $fb_* 줄 검사 (읽기만 함)
-│   ├── i18n.py                  언어 결정과 t(key, **values)
+│   ├── core/                    화면과 OS 에 기대지 않는 로직
+│   │   ├── i18n.py              언어 결정과 t(key, **values)
+│   │   └── usage.py             서비스 응답 JSON 을 Usage 로 바꾸는 순수 함수, Window 모양
+│   ├── extend/                  바깥과 맞닿는 코드 (화면, 키, 파일, herdr 연동)
+│   │   ├── feedbag.py           명령(ensure, host, refresh, stop, services, rows)과 host 루프
+│   │   ├── providers.py         사용량 조회 (네트워크, 로그인 파일, 자식 프로세스), 켤 서비스 목록
+│   │   ├── render.py            사이드바 토큰, 애니메이션 막대, 상세 화면 (순수 함수)
+│   │   ├── services.py          서비스 선택 화면 (overlay pane, config.json 저장)
+│   │   ├── rows.py              config.toml에 빠진 $fb_* 줄 검사 (읽기만 함)
+│   │   ├── usage_view.py        터미널에서 보는 사용량 화면 (plugin tui)
+│   │   ├── intro.py             이 플러그인의 도크 소개 칸 (자기 파일, 공용 인트로는 없다)
+│   │   └── app_usage.py         herdr-app 모드용 JSON 출력
 │   └── locales/<언어>.json      화면 문구 (en, ko, ru, fr, es, de, ja)
 └── tests/                       unittest 테스트
     ├── support.py               테스트 공용 도구
@@ -32,7 +38,10 @@ herdr-ai-feedbag/
 플러그인 폴더에서 실행합니다.
 
 ```sh
+# Windows
 python -m unittest discover -s tests
+# Linux, macOS
+python3 -m unittest discover -s tests
 ```
 
 테스트는 표준 라이브러리 `unittest`만 씁니다. 사용량 응답은 실제 서버 대신 가짜 데이터로 파싱을 확인합니다. 실제 Codex와 Gemini 응답은 아직 확인하지 못했습니다([할 일](todo.md) 참고).
@@ -48,11 +57,11 @@ python -m unittest discover -s tests
 
 서비스 하나는 `fb_<이름>` 토큰 한 줄입니다. 절차는 [architecture.md](architecture.md)의 "새 서비스 추가"에 있고, 여기서는 체크리스트만 적습니다.
 
-1. `src/providers.py`: `fetch_<이름>()`, `parse_<이름>()`을 추가하고 `ALL_PROVIDERS`, `fetch()`, `enabled_providers`에 넣습니다.
-2. `src/feedbag.py`: `FETCH_SECONDS`에 조회 주기를 넣습니다.
-3. `src/render.py`: `SHORT_NAMES`(사이드바용 세 글자), `TITLES`(상세 화면 제목)를 넣습니다.
+1. `src/core/usage.py`: `parse_<이름>()`을 추가합니다 (응답 해석은 순수 함수). `src/extend/providers.py`: `fetch_<이름>()`을 추가하고 `ALL_PROVIDERS`, `fetch()`, `enabled_providers`에 넣습니다.
+2. `src/extend/feedbag.py`: `FETCH_SECONDS`에 조회 주기를 넣습니다.
+3. `src/extend/render.py`: `SHORT_NAMES`(사이드바용 세 글자), `TITLES`(상세 화면 제목)를 넣습니다.
 4. `src/locales/*.json` 7개에 새 창 이름 키(`window.<key>`)를 넣습니다.
-5. `tests/test_providers.py`에 `parse_<이름>` 테스트를 추가합니다.
+5. `tests/test_providers.py`에 `parse_<이름>` 테스트를 추가합니다 (`providers` 가 `core/usage.py` 의 함수를 다시 내보내므로 그대로 import 한다).
 6. `docs/usage.md`와 `docs/usage.ko.md`의 사이드바 줄 예시, 표시 내용, 로그인 정보 표를 고칩니다.
 
 ## 문서 맞추기

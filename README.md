@@ -93,17 +93,23 @@ On Windows, append `-windows` to each action ID. Full setup and invocation instr
 
 ### TUI block (sidebar dock)
 
-Run from cmd (Windows) in the plugin folder:
+Run from the plugin folder. The command name depends on the OS, the same as in `herdr-plugin.toml`: Windows `python`, Linux/macOS `python3`.
 
 ```bat
-python -X utf8 src\feedbag.py ensure
+# Windows (cmd)
+python -X utf8 src\extend\feedbag.py ensure
+```
+
+```sh
+# Linux, macOS
+python3 -X utf8 src/extend/feedbag.py ensure
 ```
 
 The block runs in the `herdr-dock` pane's shell. Press `Ctrl+Q` (then `y`) in that pane to stop it and return to the cmd prompt; the block disappears until `ensure` runs again.
 
 ### GUI mod (window)
 
-Open it from the palette with `herdr-ai-feedbag: open`, or run `scripts\open-plugin.bat` and choose `app window`. The window can be dragged. It runs `src/app_usage.py` once per open and on each `↻ Refresh` click. Press `Esc` or `Ctrl+C` to close it.
+Open it from the palette with `herdr-ai-feedbag: open`, or run `scripts\open-plugin.bat` and choose `app window`. The window can be dragged. It runs `src/extend/app_usage.py` once per open and on each `↻ Refresh` click. The ✕ button on the title line, or Ctrl+Q, asks `Close this window?`; Enter closes it.
 `start` checks that the feedbag pane still exists as well as the host heartbeat, and recreates the block if the pane was closed.
 
 ## Requirements

@@ -3,7 +3,7 @@ import re
 import unittest
 
 import support  # noqa: F401  (src 경로 준비)
-import i18n
+from core import i18n
 
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
 

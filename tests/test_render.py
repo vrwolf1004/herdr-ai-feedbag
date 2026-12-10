@@ -1,9 +1,9 @@
 import unittest
 
 import support  # noqa: F401  (src 경로 준비)
-import i18n
-import render
-from providers import Usage, Window
+from core import i18n
+from extend import render
+from extend.providers import Usage, Window
 
 
 def claude(five_hour, week=10):

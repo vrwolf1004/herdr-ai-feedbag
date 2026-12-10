@@ -102,7 +102,7 @@ herdr 명령 팔레트에서 **feedbag: choose services**를 실행합니다(또
  [ ] OpenAI Codex     로그인 필요
  [ ] Gemini CLI       로그인 필요
 
- ↑↓ 이동 · Space 켜기/끄기 · Enter 저장 · q 취소
+ ↑↓ 이동 · Space 켜기/끄기 · Enter 저장 · Ctrl+Q 종료 (y 확인)
 ```
 
 - Enter를 누르면 `config.json`에 저장되고 1초 안에 블록에 반영됩니다. 다시 시작할 필요가 없습니다. 서비스는 하나 이상 켜 두어야 합니다. 서비스를 끄면 토큰 TTL을 기다리지 않고 해당 `$fb_<이름>` 사이드바 토큰을 바로 지웁니다.
@@ -172,3 +172,11 @@ feedbag pane은 Windows에서 키를 바로 읽습니다. Enter는 필요 없습
 - [구조 및 동작 방식](architecture.md): 블록이 동작하는 방식
 - [개발](development.md): 코드 구조, 테스트, 서비스 추가
 - [할 일](todo.md): 개선 목록
+
+## 운영체제별 차이
+
+- **실행 명령**: Windows 는 `python`, Linux·macOS 는 `python3` 를 쓴다. `herdr-plugin.toml` 에 OS마다 명령이 따로 있다.
+- **대시보드 키**: Windows 에서만 읽는다. 키 읽기 쓰레드는 `os.name == "nt"` 일 때만 시작한다 (`src/extend/feedbag.py` 의 `read_keys`). Linux·macOS 에서는 `Ctrl+H`, `Ctrl+Q`, `t`, `l` 이 동작하지 않는다 (코드 확인, 그 OS 에서는 미구현).
+- **서비스 선택 키**: Linux·macOS 에서도 키를 읽는다 (`src/extend/services.py` 의 `read_key`, raw 터미널). 실제 Linux·macOS 터미널에서는 확인하지 않았다 (미검증).
+- **macOS Command 키**: 쓰지 않는다. 코드에 `cmd-` 키 바인딩이 없다. macOS 에서 창의 Ctrl+Q 가 모드까지 전달되는지는 미검증.
+- **스크립트**: `scripts/open-plugin.bat` 은 Windows 에서만 실행된다.

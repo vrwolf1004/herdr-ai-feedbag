@@ -8,11 +8,10 @@ import json
 import os
 import sys
 
-import i18n
-import providers
-import rows
-from i18n import t
-from render import TITLES
+from core import i18n
+from core.i18n import t
+from extend import providers, rows
+from extend.render import TITLES
 
 ANSI_RESET = "\033[0m"
 ANSI_DIM = "\033[2m"

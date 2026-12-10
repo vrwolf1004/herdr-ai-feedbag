@@ -2,9 +2,9 @@ import json
 import unittest
 
 import support  # noqa: F401  (src 경로 준비)
-import i18n
-import providers
-import render
+from core import i18n
+from extend import providers
+from extend import render
 
 LANGUAGES = ("en", "ko", "ru", "fr", "es", "de", "ja")
 

@@ -5,9 +5,9 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # src 루트: core, extend 패키지를 찾는다
 
-import providers
+from extend import providers
 
 
 def main(argv):

@@ -4,8 +4,8 @@ import unittest
 from unittest import mock
 
 import support  # noqa: F401  (src 경로 준비)
-import feedbag
-import providers
+from extend import feedbag
+from extend import providers
 
 
 class AtomicWriteTest(unittest.TestCase):

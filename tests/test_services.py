@@ -5,9 +5,9 @@ import unittest
 from unittest import mock
 
 import support  # noqa: F401  (src 경로 준비)
-import providers
-import rows
-import services
+from extend import providers
+from extend import rows
+from extend import services
 
 
 def make_screen(enabled):

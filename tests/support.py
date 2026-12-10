@@ -10,6 +10,6 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-import i18n  # noqa: E402
+from core import i18n  # noqa: E402
 
 i18n.set_language("en")

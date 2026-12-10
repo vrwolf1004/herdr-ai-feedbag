@@ -1,9 +1,10 @@
-// herdr-app GUI for herdr-ai-feedbag: usage per service (read-only, from src/app_usage.py).
+// herdr-app GUI for herdr-ai-feedbag: usage per service (read-only, from src/extend/app_usage.py).
 // Shows each enabled service's usage windows as bars. Refresh re-runs the script; nothing is polled.
 
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
 import { exec, theme, props, closeOverlay, openOverlay } from "herdr";
+import { resetText } from "./core.js";
 
 // Ctrl+Q or ✕ asks before closing this window; the shipped confirm mod runs the close on Enter.
 const askClose = () => openOverlay({ mod: "confirm", kind: "dialog", props: { title: "Close this window?", detail: "Enter closes it. Esc keeps it open.", command: { name: "overlay.close", args: { id: props().overlay } } } });
@@ -20,15 +21,6 @@ const ERROR = {
   http: "HTTP error",
   no_quota_data: "no quota data",
 };
-
-// "resets_at" → local "yyyy-mm-dd hh:mm"; the raw value is shown when it does not parse.
-function resetText(iso) {
-  if (!iso) return "";
-  const d = new Date(iso);
-  if (isNaN(d)) return iso;
-  const p = (n) => String(n).padStart(2, "0");
-  return "resets " + d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
-}
 
 // The folder of the enabled local install, from `herdr plugin list` (same lookup as herdr-dock-grid).
 async function pluginRoot() {
@@ -53,7 +45,7 @@ export default class FeedbagView extends View {
     cx.spawn(async (cx) => {
       const root = await pluginRoot();
       const r = root
-        ? await exec("python", ["-X", "utf8", root + "/src/app_usage.py"], { cwd: root, timeout: 60000 })
+        ? await exec("python", ["-X", "utf8", root + "/src/extend/app_usage.py"], { cwd: root, timeout: 60000 })
             .catch((e) => ({ stdout: "", stderr: String(e) }))
         : { stdout: "", stderr: "herdr-ai-feedbag is not installed as a local plugin" };
       try {

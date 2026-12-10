@@ -111,7 +111,7 @@ Run **feedbag: choose services** from the herdr command palette (or `herdr plugi
  [ ] OpenAI Codex     not logged in
  [ ] Gemini CLI       not logged in
 
- ↑↓ move · Space on/off · Enter save · q cancel
+ ↑↓ move · Space on/off · Enter save · Ctrl+Q quit (asks for y)
 ```
 
 - Enter saves to `config.json` and the block updates within a second; no restart needed. At least one service must stay on. Disabling a service immediately clears its `$fb_<name>` sidebar token rather than waiting for the token TTL.
@@ -181,3 +181,11 @@ The bottom line of the dashboard shows the last update time on the left and `Ctr
 - [Architecture](architecture.md): how the block works (Korean)
 - [Development](development.md): code layout, tests, adding services (Korean)
 - [TODO](todo.md): improvement list (Korean)
+
+## Platform differences
+
+- **Run commands**: Windows uses `python`, Linux and macOS use `python3`. `herdr-plugin.toml` declares a separate command for each OS.
+- **Dashboard keys**: read on Windows only. The key reader starts only when `os.name == "nt"` (`src/extend/feedbag.py`, `read_keys`). On Linux and macOS, `Ctrl+H`, `Ctrl+Q`, `t` and `l` do nothing (code check; not implemented there).
+- **Service picker keys**: read on Linux and macOS too, from a raw terminal (`src/extend/services.py`, `read_key`). Not verified on a real Linux or macOS terminal.
+- **macOS Command key**: not used. No code binds `cmd-` keys. Whether the window's Ctrl+Q reaches the mod on macOS is not verified.
+- **Scripts**: `scripts/open-plugin.bat` runs on Windows only.

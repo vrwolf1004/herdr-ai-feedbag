@@ -7,11 +7,10 @@ import os
 import sys
 import time
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # src 루트: core, extend 패키지를 찾는다
 
-import i18n
-import providers
-import render
+from core import i18n
+from extend import providers, render
 
 REFRESH_SECONDS = 300  # 조회 주기 (feedbag 의 가장 긴 주기와 맞춘다)
 TICK_SECONDS = 1       # 화면을 다시 그리는 주기 (애니메이션)

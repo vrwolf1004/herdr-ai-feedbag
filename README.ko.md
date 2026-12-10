@@ -94,17 +94,23 @@ Windows에서는 각 액션 ID 뒤에 `-windows`를 붙입니다. 자세한 설�
 
 ### TUI 블록 (사이드바 dock)
 
-Windows에서 plugin 폴더를 연 cmd에서 직접 실행하려면:
+plugin 폴더에서 직접 실행하려면 (실행기 이름은 OS마다 다르다, `herdr-plugin.toml`과 같다: Windows `python`, Linux/macOS `python3`):
 
 ```bat
-python -X utf8 src\feedbag.py ensure
+# Windows (cmd)
+python -X utf8 src\extend\feedbag.py ensure
+```
+
+```sh
+# Linux, macOS
+python3 -X utf8 src/extend/feedbag.py ensure
 ```
 
 블록은 `herdr-dock` pane의 셸에서 실행됩니다. 그 pane에서 `Ctrl+Q`를 누른 뒤 `y`를 누르면 블록이 꺼지고 cmd 프롬프트로 돌아갑니다. 블록은 `ensure`를 다시 실행하기 전까지 보이지 않습니다.
 
 ### GUI 모드 (창)
 
-팔레트에서 `herdr-ai-feedbag: open`을 선택하거나 `scripts\open-plugin.bat`을 실행해 `app window`를 고르면 엽니다. 창은 드래그로 옮길 수 있습니다. 열 때와 `↻ Refresh` 클릭마다 `src/app_usage.py`를 한 번 실행합니다. `Esc` 또는 `Ctrl+C`를 누르면 창이 닫힙니다.
+팔레트에서 `herdr-ai-feedbag: open`을 선택하거나 `scripts\open-plugin.bat`을 실행해 `app window`를 고르면 엽니다. 창은 드래그로 옮길 수 있습니다. 열 때와 `↻ Refresh` 클릭마다 `src/extend/app_usage.py`를 한 번 실행합니다. 제목줄의 ✕ 버튼이나 Ctrl+Q를 누르면 `Close this window?` 확인 창이 뜨고, Enter로 닫습니다.
 
 ## 요구 사항
 

@@ -25,15 +25,15 @@ A draggable window, 560 px wide and 420 px high. It opens centered over the herd
 ## Built from
 
 - **mod.json**: `place: "none"`, `overlay: { kind: "window", width: 560, height: 420 }`, one palette entry: title `herdr-ai-feedbag: open`, command `mod.open`, args `{ "name": "herdr-ai-feedbag" }`, words `herdr-ai-feedbag herdr-ai-feedbag`.
-- **main.js** imports: `View`, `div` from `gpui-kit`; `v_flex`, `h_flex` from `gpui-base`; `exec`, `theme`, `props`, `closeOverlay` from `herdr`.
-- **Data**: `pluginRoot()` runs `exec("herdr", ["plugin", "list"])` and takes the folder from the line `- herdr-ai-feedbag (...) enabled [local:<folder>]`. Then it runs `exec("python", ["-X", "utf8", root + "/src/app_usage.py"], { cwd: root, timeout: 60000 })`. The script prints JSON with one entry per enabled service, each with its usage windows, reset times and an optional error code.
+- **main.js** imports: `View`, `div` from `gpui-kit`; `v_flex`, `h_flex` from `gpui-base`; `exec`, `theme`, `props`, `closeOverlay` from `herdr`. `resetText` from `./core.js` (the pure helper, in its own file).
+- **Data**: `pluginRoot()` runs `exec("herdr", ["plugin", "list"])` and takes the folder from the line `- herdr-ai-feedbag (...) enabled [local:<folder>]`. Then it runs `exec("python", ["-X", "utf8", root + "/src/extend/app_usage.py"], { cwd: root, timeout: 60000 })`. The script prints JSON with one entry per enabled service, each with its usage windows, reset times and an optional error code.
 - **Plugin folder**: found at run time, not hard-coded. Install the plugin repo as a local herdr plugin (enabled), so `herdr plugin list` shows its folder. If it is not installed, the window shows `herdr-ai-feedbag is not installed as a local plugin`.
 - **Ctrl+Q and ✕**: `on_key_down` with `e.keystroke === "ctrl-q"` calls `askClose()`, the same confirm as the ✕ button. `keystroke` is the whole chord, as defined by `KeyEvent` in `gpui-kit.d.ts`.
 - **Art**: no images; all shapes are `div()` with rounded corners and borders from `theme()`.
 
 ## Watch out
 
-- **The mod runs a program outside its own folder.** It runs `python` on `src/app_usage.py` in the herdr-ai-feedbag plugin repo (found by `herdr plugin list`), and it reads the login that each CLI already stored on this PC. Tell the person this before adding it. Install the plugin repo first; the mod cannot work without it.
+- **The mod runs a program outside its own folder.** It runs `python` on `src/extend/app_usage.py` in the herdr-ai-feedbag plugin repo (found by `herdr plugin list`), and it reads the login that each CLI already stored on this PC. Tell the person this before adding it. Install the plugin repo first; the mod cannot work without it.
 - **Python on the PATH**: the command is `python`, not `python3`. On systems where only `python3` exists, the script does not start and the popup stays on "loading…" or shows an error.
 - **Login is not done here.** A service you are not logged in to shows `not logged in`. Log in once with that service's own CLI.
 - **Fixed width**: the popup is 560 px wide, and the bars are 220 px. A narrower window cuts the reset text.

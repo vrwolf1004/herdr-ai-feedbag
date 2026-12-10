@@ -13,7 +13,7 @@ import re
 import unicodedata
 from datetime import datetime
 
-from i18n import t
+from core.i18n import t
 
 BAR_CELLS = 8
 WARN_PCT = 80

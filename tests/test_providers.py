@@ -4,7 +4,7 @@ import unittest
 from unittest import mock
 
 import support  # noqa: F401  (src 경로 준비)
-import providers
+from extend import providers
 
 
 class ParseClaudeTest(unittest.TestCase):

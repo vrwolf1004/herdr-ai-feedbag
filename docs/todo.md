@@ -27,13 +27,11 @@
 ## 안정성
 
 - [x] **제공자 오류 격리 및 상태 파일 원자적 기록** (`tests/test_host.py`로 검증)
-  - `Host.fetch_due()`의 제공자 호출에서 예상하지 못한 응답 형식 오류가 host 루프까지 전파될 수 있다. 제공자별 실패를 기록하고 직전 값을 유지하는 테스트를 추가한다.
+  - `Host.fetch_due()`는 제공자 예외를 잡아 제공자별 실패로 기록하고, 직전 숫자는 유지합니다 (`feedbag.py`의 `fetch_due`).
   - heartbeat 및 refresh 상태 파일은 바로 덮어쓰므로 중단 시 부분 JSON이 남을 수 있다. 임시 파일에 기록한 뒤 원자적으로 교체하고 복구 동작을 검증한다.
 - [x] **조회를 별도 스레드로** (`fetch_forever` 워커가 조회하고, 루프는 결과만 읽습니다)
-  - 지금은 1초 루프 안에서 HTTP 조회를 바로 합니다. 타임아웃이 10초이고 Gemini는 요청을 두 번 보냅니다.
-  - 네트워크가 느리면 그동안 애니메이션과 heartbeat 가 멈춥니다. 최악이면 토큰 ttl(15초)이 지나 사이드바 줄이 잠깐 사라집니다.
-  - 조회를 스레드로 돌리고 루프는 결과만 읽게 바꿉니다.
-- [x] **dock pane 재사용**: 자기(`fb_*`) 토큰만 남은 pane 은 빈 pane 으로 봅니다 (`foreign_tokens`).
+  - 예전에는 1초 루프 안에서 HTTP 조회를 바로 했습니다 (타임아웃 10초, Gemini는 요청을 두 번 보냄). 이제 `fetch_forever` 스레드가 조회하고 루프는 결과만 읽습니다.
+- [x] **dock pane 재사용**: 자리 재사용은 공용 `herdr-dock-grid` 의 `ensure_dock_pane` 이 맡습니다. feedbag 쪽 `foreign_tokens` 는 쓰이지 않아 코드에서 이미 없습니다.
 - [x] **host 로직 테스트**: `tests/test_host.py`에 재시도 간격, 오류 격리, 끈 서비스 토큰 지우기 테스트를 넣었습니다. `pick_pane`, `find_workspace` 는 공용 모듈로 대체하고 지웠습니다(0.5.6).
 
 ## 공용 dock (herdr-dock)
